@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — single source of truth for colour, type, radius and shadow.
+ * Client palette (Dec 2026), carried by the original SRS token names.
+ * Contrast of every pairing is checked by scripts/contrast.test.ts (DR-03).
+ */
+@theme {
+  /* Client palette (Dec 2026): deep forest #205B36, botanical #2E7D32, muted teal #2A9D8F, warm gold #C69A3A,
+     cream #F5F5F0, white, earth brown #8D6E63. Older token names are kept so every page follows; the comments
+     say which palette colour each one now carries. Tints and the deepened forest exist only to pass AA (DR-03). */
+  --color-sage: #8fd0c6;        /* muted teal, tinted: chips, avatars, decoration; text only on charcoal (7:1) */
+  --color-sage-bright: #c69a3a; /* warm gold: buttons and accent words on dark bands (4.7:1). Never text on light grounds */
+  --color-deep-sage: #2e7d32;   /* botanical green: rules, focus rings, accent type (4.7:1 on cream) */
+  --color-sage-white: #f5f5f0;  /* cream: page ground */
+  --color-charcoal: #143d24;    /* deep forest, deepened so warm gold passes AA on it: headings, dark bands, footer */
+  --color-body: #3b4a3f;        /* body text, forest grey */
+
+  --color-sage-ink: #205b36;    /* deep forest: links, accent words, filled buttons */
+  --color-olive-ink: #205b36;   /* primary button fill on light */
+  --color-sage-mist: #e9efe7;   /* pale botanical: panels and alternate sections */
+  --color-sage-line: #d3ddd0;   /* hairline rules */
+  --color-clay: #9a3d2c;        /* form errors only, always paired with an icon + text */
+  --color-white: #ffffff;
+  --color-olive: #e8ddd7;       /* earth brown, tinted: decoration / panels only */
+  --color-oak: #f2ece8;         /* earth brown, pale: decoration / card tints. Never text */
+  --color-gold: #e6d3a8;        /* warm gold, tinted: decoration only */
+  /* About page editorial palette, mapped onto the client palette */
+  --color-ivory: #f5f5f0;
+  --color-forest: #205b36;
+  --color-sage-soft: #e3ede1;
+  --color-gold-muted: #c69a3a;  /* rules, ornaments and large type on forest only (3.1:1) */
+  /* Hero names, same palette */
+  --color-forest-deep: #205b36; /* hero ground */
+  --color-botanical: #2e7d32;   /* icons on white (5.1:1) */
+  --color-teal: #2a9d8f;        /* decoration only */
+  --color-warm-gold: #c69a3a;   /* accent word, rules, chips; charcoal text on it (4.7:1) */
+  --color-cream: #f5f5f0;       /* text on forest-deep (7.4:1) */
+  --color-earth: #8d6e63;       /* small text on white (4.6:1) */
+
+  --font-display: var(--font-heading, var(--font-manrope)), Georgia, serif; /* Bricolage Grotesque, site and admin */
+  --font-script: var(--font-caveat), cursive;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), "Noto Nastaliq Urdu", serif;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 2px rgb(20 61 36 / 0.04), 0 8px 24px -14px rgb(20 61 36 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(20 61 36 / 0.05), 0 18px 40px -20px rgb(20 61 36 / 0.22);
+}
+
+:root {
+  --focus: var(--color-sage-ink);
+}
+
+body {
+  /* soft natural light: pearl ivory warming to beige at the bottom of long pages */
+  background: linear-gradient(180deg, var(--color-sage-white) 0%, var(--color-sage-white) 60%, #ebebe2 100%) fixed;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Urdu: Nastaliq for everything, with the extra line height the script needs */
+:lang(ur) body,
+:lang(ur) .font-display {
+  font-family: var(--font-urdu);
+}
+:lang(ur) body {
+  line-height: 2.1;
+}
+:lang(ur) :is(h1, h2, h3, h4) {
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+:lang(ur) .latin {
+  font-family: var(--font-sans);
+}
+
+/* Every WhatsApp link (all go to wa.me) turns WhatsApp green while pressed. Unlayered, so it beats the bg-* utilities. */
+a[href^="https://wa.me/"]:active {
+  background-color: #1da851;
+  border-color: #1da851;
+  color: #fff;
+  transform: scale(0.97);
+}
+a[href^="https://wa.me/"].rounded-full:active {
+  background-color: #146c36;
+}
+
+/* Deep olive for headings and navigation. Must sit in the base layer: an unlayered rule beats every
+   layered utility whatever its specificity, so text-* / hover:text-* on headings would be ignored. */
+@layer base {
+  p {
+    text-wrap: pretty;
+  }
+  :where(h1, h2, h3, h4, nav):not(:where(.on-dark, .on-dark *)) {
+    color: var(--color-charcoal);
+  }
+}
+
+html {
+  scroll-padding-top: 6rem;
+  /* Hide the page scrollbar; wheel, touch and keyboard scrolling still work. */
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.on-dark {
+  --focus: var(--color-sage);
+}
+
+.fluted {
+  /* reeded light-oak slats, like the clinic reception desks in the moodboard — decoration only */
+  background-color: var(--color-sage-mist);
+  background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.4) 0 2px, transparent 2px 9px, rgb(46 125 50 / 0.18) 9px 10px, transparent 10px 14px);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/*
+ * DR-05: gentle slide-up, off under reduced motion.
+ * .rise   plays on page load (hero).
+ * .reveal slides up when scrolled into view on every page, via RevealObserver. Only blocks below the fold are
+ *         hidden (by JS), so nothing on screen ever blinks out, and without JS everything simply shows. Stagger with style="--d: 120ms".
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+/* Hero floating cards and shapes: gentle bob, staggered with --d; off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .float {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+  .float-slow {
+    animation: float 9s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+}
+/* Background line-art: each shape wanders and sways on its own clock (--t) and phase (--d). */
+@media (prefers-reduced-motion: no-preference) {
+  .drift {
+    animation: drift var(--t, 14s) ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@keyframes drift {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  33% { translate: 14px -18px; rotate: 8deg; }
+  66% { translate: -12px 10px; rotate: -6deg; }
+}
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+/*
+ * Admin dashboard entrance: .stagger children slide up one after another; inside them, .grow-y marks
+ * rise from the baseline and .grow-x bars fill from the start, shortly after their card lands.
+ * Uses the `scale` property (not transform) so it never fights a mark's own translate.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .stagger > * {
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .stagger > :nth-child(2) { --d: 70ms; }
+  .stagger > :nth-child(3) { --d: 140ms; }
+  .stagger > :nth-child(4) { --d: 210ms; }
+  .stagger > :nth-child(5) { --d: 280ms; }
+  .stagger > :nth-child(6) { --d: 350ms; }
+  .stagger > :nth-child(7) { --d: 420ms; }
+  .stagger > :nth-child(n + 8) { --d: 490ms; }
+  .grow-y {
+    transform-origin: bottom;
+    animation: grow-y 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0ms) + 250ms);
+  }
+  .grow-x {
+    transform-origin: left;
+    animation: grow-x 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0ms) + 250ms);
+  }
+  .donut-in {
+    animation: donut-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0ms) + 250ms);
+  }
+  .fade-late {
+    animation: fade-in 0.4s ease-out both;
+    animation-delay: calc(var(--d, 0ms) + 900ms);
+  }
+}
+@keyframes grow-y {
+  from { scale: 1 0; }
+}
+@keyframes grow-x {
+  from { scale: 0 1; }
+}
+@keyframes donut-in {
+  from { opacity: 0; scale: 0.6; rotate: -180deg; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+dialog::backdrop {
+  background: rgb(20 61 36 / 0.55);
+}
+dialog[open] {
+  animation: pop 160ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
