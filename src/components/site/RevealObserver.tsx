@@ -4,13 +4,31 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const easing = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+const STAGGER = 70; // ms between list items
+const MAX_STAGGERED = 10; // items after this appear with the last one, so long lists never drag
+
+/** Picks the entrance from the block's place in the layout, so pages need nothing beyond `.reveal`. */
+function keyframesFor(el: HTMLElement): Keyframe[] {
+  let x = 0;
+  const parent = el.parentElement;
+  // Side-by-side pair (two-column grid, i.e. desktop only): each half slides in from its own side; RTL mirrors it.
+  if (parent && getComputedStyle(parent).display === "grid" && getComputedStyle(parent).gridTemplateColumns.split(" ").length === 2) {
+    const first = parent.firstElementChild === el;
+    const rtl = getComputedStyle(el).direction === "rtl";
+    x = (first ? -1 : 1) * (rtl ? -1 : 1) * 40;
+  }
+  const isImage = el.matches("figure") || (!!el.querySelector("img") && !el.querySelector("p, h2, h3"));
+  const from = `translate(${x}px, ${x ? 0 : 28}px)${isImage ? " scale(0.94)" : ""}`;
+  return [{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }];
+}
 
 /**
- * Slides each `.reveal` up as it scrolls into view, on every page.
- * Only blocks still below the fold are hidden, and only once JS runs, so nothing already on screen
- * ever blinks out and back in (that was the "load, disappear, come back" jump).
+ * Brings each `.reveal` in as it scrolls into view, on every page, on phones and desktops alike.
+ * Text rises, photos settle in from a slight zoom, two-column pairs slide in from their sides, and lists inside a block
+ * cascade item by item. Stagger whole blocks with style="--d: 120ms".
+ * Only blocks still below the fold are hidden, and only once JS runs, so nothing already on screen ever blinks out.
  * Uses element.animate() rather than classes/inline styles, so it never touches React-owned attributes.
- * Also picks up `.reveal` elements added later (gallery filters, form states).
+ * Also picks up `.reveal` elements added later (gallery filters, form states). Off under prefers-reduced-motion.
  */
 export function RevealObserver() {
   const pathname = usePathname();
@@ -22,12 +40,22 @@ export function RevealObserver() {
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          io.unobserve(e.target);
-          holds.get(e.target)?.cancel();
-          holds.delete(e.target);
-          const delay = parseFloat(getComputedStyle(e.target).getPropertyValue("--d")) || 0;
+          const el = e.target as HTMLElement;
+          io.unobserve(el);
+          holds.get(el)?.cancel();
+          holds.delete(el);
+          const delay = parseFloat(getComputedStyle(el).getPropertyValue("--d")) || 0;
           // fill "backwards" keeps it hidden during the stagger delay; afterwards nothing is held, so hover lifts still work
-          e.target.animate([{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { duration: 750, easing, delay, fill: "backwards" });
+          el.animate(keyframesFor(el), { duration: 800, easing, delay, fill: "backwards" });
+          // Cascade list items that aren't reveals themselves (pills, checklists, research interests).
+          el.querySelectorAll(":scope ul > li:not(.reveal), :scope ol > li:not(.reveal)").forEach((li, i) =>
+            li.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], {
+              duration: 600,
+              easing,
+              delay: delay + 180 + Math.min(i, MAX_STAGGERED) * STAGGER,
+              fill: "backwards",
+            }),
+          );
         }
       },
       { rootMargin: "0px 0px -8% 0px" },

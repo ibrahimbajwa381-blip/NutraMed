@@ -303,7 +303,6 @@ const g: [slug: string, cat: string, en: string, ur: string][] = [
   ["beauty-asia-award", "c4", "Recognition at the Beauty Asia 2025 conference", "بیوٹی ایشیا 2025 کانفرنس میں اعتراف"],
   ["award-shield", "c4", "Shield of recognition", "اعترافی شیلڈ"],
   ["medical-camp-team", "c5", "Free medical camp team", "مفت طبی کیمپ کی ٹیم"],
-  ["regimental-assessment-desk", "c5", "Regimental therapies assessment desk", "علاج بالتدبیر — جائزہ ڈیسک"],
   ["students-assessment", "c2", "Students recording patient assessments", "طلبہ مریضوں کا جائزہ درج کرتے ہوئے"],
   ["ramadan-diabetes-talk", "c1", "Awareness talk: Ramadan and diabetes", "آگاہی لیکچر: رمضان اور ذیابیطس"],
   ["pink-ribbon-seminar", "c1", "Pink Ribbon awareness seminar", "پنک ربن آگاہی سیمینار"],
@@ -351,7 +350,6 @@ const sw = (id: string, kind: StudentWork["kind"], slug: string, en: string, ur:
 export const studentWork: StudentWork[] = [
   sw("s1", "practical", "students-assessment", "Recording patient assessments in the clinical skills lab", "کلینیکل اسکلز لیب میں مریضوں کا جائزہ درج کرنا"),
   sw("s2", "achievement", "herbal-clinic-team", "Herbal clinic team", "ہربل کلینک کی ٹیم"),
-  sw("s3", "practical", "regimental-assessment-desk", "Regimental therapies assessment desk", "علاج بالتدبیر — جائزہ ڈیسک"),
   sw("s4", "class", "students-group", "Group photo with students", "طلبہ کے ساتھ گروپ فوٹو"),
   sw("s5", "workshop", "brookes-healthcare-visit", "Visit to Brookes Healthcare Systems, Surjani campus", "بروکس ہیلتھ کیئر سسٹمز، سرجانی کیمپس کا دورہ"),
   sw("s6", "workshop", "students-outdoor", "Students at an outdoor event", "بیرونی تقریب میں طلبہ"),

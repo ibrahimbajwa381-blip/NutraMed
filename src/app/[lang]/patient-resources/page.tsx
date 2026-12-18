@@ -29,7 +29,7 @@ export default async function PatientResources() {
 
   return (
     <>
-      <PageHero title={pr.title[lang]} text={pr.intro[lang]} image={photo("regimental-assessment-desk")} imageFocus="object-center" full={false} />
+      <PageHero title={pr.title[lang]} text={pr.intro[lang]} image={photo("consultation-desk")} imageFocus="object-center" full={false} />
 
       {/* How to book */}
       <section aria-labelledby="book" className="py-20 md:py-28">

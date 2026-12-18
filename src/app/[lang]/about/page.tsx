@@ -130,7 +130,7 @@ export default async function About() {
           <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
             <article className="reveal grid overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-sage-line sm:grid-cols-[0.8fr_1.2fr]">
               <div className="relative aspect-[4/5] sm:aspect-auto">
-                <FadeImage src={photo("portrait")} alt={t.home.founderAlt} fill sizes="(min-width: 640px) 20rem, 100vw" className="object-cover object-top" />
+                <FadeImage src={photo("hero")} alt={t.home.founderAlt} fill sizes="(min-width: 640px) 20rem, 100vw" className="object-cover object-top" />
               </div>
               <div className="flex flex-col items-start gap-4 p-7 sm:p-9">
                 <h3 className="font-display text-2xl font-bold">{founder.name[lang]}</h3>

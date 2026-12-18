@@ -16,7 +16,7 @@ export const settings = {
   // Keyless Google Maps embed of the verified address.
   mapUrl: "https://www.google.com/maps?q=Model+Town+B,+Karbala+Road,+Bahawalpur,+Punjab,+Pakistan&output=embed",
   socials: {
-    linkedin: "https://www.linkedin.com/in/aymen-owais-894a04a0/",
+    linkedin: "https://www.linkedin.com/in/dr-aymen-owais-naturopath-894a04a0/",
     researchgate: "https://www.researchgate.net/profile/AymenGhauri",
     scholar: "https://scholar.google.com.pk/citations?user=ooyL1b4AAAAJ",
     publons: "https://publons.com/researcher/4849405/aymen-owais-ghauri/",

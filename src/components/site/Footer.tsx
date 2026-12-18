@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { localePath, type Locale } from "@/lib/i18n";
 import type { Dict } from "@/lib/dictionaries/en";
-import { legalKeys, navKeys } from "@/lib/site";
+import { legalKeys, navKeys, whatsappLink } from "@/lib/site";
 import { siteSettings } from "@/lib/published";
 import { departments } from "@/lib/institution";
 import { container } from "@/components/ui/Section";
@@ -21,8 +21,9 @@ export async function Footer({ lang, t }: { lang: Locale; t: Dict }) {
   const link = "group inline-flex items-center gap-2 whitespace-nowrap text-sage-white/90 transition hover:text-white hover:translate-x-1 rtl:hover:-translate-x-1 motion-reduce:hover:translate-x-0";
   const dot = <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-sage/40 transition-colors group-hover:bg-sage" />;
   const heading = "mb-5 flex flex-col gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-sage after:h-0.5 after:w-8 after:rounded-full after:bg-deep-sage";
-  const details: [string, string, "phone" | "mail" | "pin", string?][] = [
+  const details: [string, string, "phone" | "whatsapp" | "mail" | "pin", string?][] = [
     [t.contact.phone, settings.phone, "phone", `tel:${settings.phone.replace(/\s/g, "")}`],
+    [t.contact.whatsapp, settings.whatsapp && settings.phone, "whatsapp", whatsappLink(t.common.whatsappMessage, settings.whatsapp)],
     [t.contact.email, settings.email, "mail", `mailto:${settings.email}`],
     [t.contact.address, settings.address[lang], "pin"],
   ];
@@ -77,13 +78,20 @@ export async function Footer({ lang, t }: { lang: Locale; t: Dict }) {
       </div>
 
       <div className="relative border-t border-sage-white/15">
-        <div className={`${container} flex flex-col gap-3 py-6 pe-24! text-sm text-sage-white/85 sm:flex-row sm:items-center sm:justify-between`}>
-          <p className="shrink-0">© {await year()} {t.meta.siteName}. {t.footer.rights}</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2" aria-label={t.footer.legal}>
+        <div className={`${container} py-8 text-sm text-sage-white/85`}>
+          {/* Legal links get their own row: seven titles never fit beside the copyright line */}
+          <ul className="flex flex-wrap gap-2" aria-label={t.footer.legal}>
             {legalKeys.map(([path, key]) => (
-              <li key={key}><Link className={link} href={p(path)}>{t.meta[key].title}</Link></li>
+              <li key={key}>
+                <Link className="inline-flex min-h-9 items-center rounded-full px-3.5 ring-1 ring-sage-white/15 transition-colors hover:bg-sage-white/10 hover:text-white hover:ring-sage-white/30" href={p(path)}>{t.meta[key].title}</Link>
+              </li>
             ))}
           </ul>
+          {/* pe-24 keeps the line clear of the floating WhatsApp button */}
+          <div className="mt-6 flex flex-col gap-2 border-t border-sage-white/10 pt-6 pe-24 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {await year()} {t.meta.siteName}. {t.footer.rights}</p>
+            <p>{t.footer.credit} <a className="font-semibold text-sage-white underline-offset-4 hover:text-white hover:underline" href="https://www.techcognify.com/" target="_blank" rel="noopener" dir="ltr">TechCognify.com</a></p>
+          </div>
         </div>
       </div>
     </footer>

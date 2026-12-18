@@ -344,6 +344,7 @@ const en = {
     privacy: "Privacy Policy",
     disclaimer: "Medical Disclaimer",
     rights: "All rights reserved.",
+    credit: "Developed and designed by",
   },
   news: {
     intro: "Announcements, conferences, workshops, health awareness campaigns and achievements.",

@@ -58,6 +58,8 @@ body {
   background: linear-gradient(180deg, var(--color-sage-white) 0%, var(--color-sage-white) 60%, #ebebe2 100%) fixed;
   color: var(--color-body);
   font-family: var(--font-sans);
+  /* reveal side-slides start 40px off their column; clip (not hidden) so sticky headers keep working */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
